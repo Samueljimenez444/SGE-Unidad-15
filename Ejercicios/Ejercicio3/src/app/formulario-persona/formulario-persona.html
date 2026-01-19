@@ -1,0 +1,109 @@
+<!-- src/app/components/formulario-persona/formulario-persona.component.html -->
+<div class="container">
+  <h2>Formulario de Persona</h2>
+
+  <div class="mb-3">
+    <a routerLink="/tabla-personas" class="btn-volver">
+      ← Volver a la tabla
+    </a>
+  </div>
+
+  <form [formGroup]="personaForm" (ngSubmit)="saludar()">
+    
+    <!-- Nombre -->
+    <div class="form-group">
+      <label for="nombre">Nombre *</label>
+      <input 
+        type="text" 
+        id="nombre" 
+        formControlName="nombre"
+        class="form-control"
+        [class.error]="formularioEnviado && nombre?.invalid">
+      
+      <div class="error-message" *ngIf="formularioEnviado && nombre?.invalid">
+        <small *ngIf="nombre?.errors?.['required']">El nombre es obligatorio</small>
+        <small *ngIf="nombre?.errors?.['minlength']">El nombre debe tener al menos 2 caracteres</small>
+        <small *ngIf="nombre?.errors?.['pattern']">El nombre solo puede contener letras</small>
+      </div>
+    </div>
+
+    <!-- Apellidos -->
+    <div class="form-group">
+      <label for="apellidos">Apellidos *</label>
+      <input 
+        type="text" 
+        id="apellidos" 
+        formControlName="apellidos"
+        class="form-control"
+        [class.error]="formularioEnviado && apellidos?.invalid">
+      
+      <div class="error-message" *ngIf="formularioEnviado && apellidos?.invalid">
+        <small *ngIf="apellidos?.errors?.['required']">Los apellidos son obligatorios</small>
+        <small *ngIf="apellidos?.errors?.['minlength']">Los apellidos deben tener al menos 2 caracteres</small>
+        <small *ngIf="apellidos?.errors?.['pattern']">Los apellidos solo pueden contener letras</small>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input 
+        type="email" 
+        id="email" 
+        formControlName="email"
+        class="form-control"
+        [class.error]="formularioEnviado && email?.invalid">
+      
+      <div class="error-message" *ngIf="formularioEnviado && email?.invalid">
+        <small *ngIf="email?.errors?.['required']">El email es obligatorio</small>
+        <small *ngIf="email?.errors?.['email']">El email no tiene un formato válido</small>
+      </div>
+    </div>
+
+    <!-- Edad -->
+    <div class="form-group">
+      <label for="edad">Edad *</label>
+      <input 
+        type="number" 
+        id="edad" 
+        formControlName="edad"
+        class="form-control"
+        [class.error]="formularioEnviado && edad?.invalid">
+      
+      <div class="error-message" *ngIf="formularioEnviado && edad?.invalid">
+        <small *ngIf="edad?.errors?.['required']">La edad es obligatoria</small>
+        <small *ngIf="edad?.errors?.['min']">La edad mínima es 18 años</small>
+        <small *ngIf="edad?.errors?.['max']">La edad máxima es 120 años</small>
+      </div>
+    </div>
+
+    <!-- Teléfono -->
+    <div class="form-group">
+      <label for="telefono">Teléfono *</label>
+      <input 
+        type="text" 
+        id="telefono" 
+        formControlName="telefono"
+        class="form-control"
+        placeholder="9 dígitos"
+        [class.error]="formularioEnviado && telefono?.invalid">
+      
+      <div class="error-message" *ngIf="formularioEnviado && telefono?.invalid">
+        <small *ngIf="telefono?.errors?.['required']">El teléfono es obligatorio</small>
+        <small *ngIf="telefono?.errors?.['pattern']">El teléfono debe tener exactamente 9 dígitos</small>
+      </div>
+    </div>
+
+    <!-- Mensaje de saludo -->
+    <div class="saludo" *ngIf="mensajeSaludo">
+      <h3>{{ mensajeSaludo }}</h3>
+    </div>
+
+    <!-- Botones -->
+    <div class="form-actions">
+      <button type="submit" class="btn-saludar">Saludar</button>
+      <button type="button" class="btn-limpiar" (click)="limpiarFormulario()">Limpiar</button>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,114 @@
+<!-- src/app/components/tabla-personas/tabla-personas.component.html -->
+<div class="container">
+  <h2>Listado de Personas</h2>
+
+  <div class="mb-3">
+    <a routerLink="/formulario-persona" class="btn-nuevo">
+      Agregar Nueva Persona
+    </a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellidos</th>
+        <th>Email</th>
+        <th>Edad</th>
+        <th>Teléfono</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let persona of personas">
+        <td>{{ persona.id }}</td>
+        <td>{{ persona.nombre }}</td>
+        <td>{{ persona.apellidos }}</td>
+        <td>{{ persona.email }}</td>
+        <td>{{ persona.edad }}</td>
+        <td>{{ persona.telefono }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Sección de componentes de Angular Material -->
+  <div class="material-components-section">
+    <h2>Componentes de Angular Material</h2>
+
+    <!-- Progress Spinner -->
+    <mat-card class="component-card">
+      <mat-card-header>
+        <mat-card-title>Progress Spinner</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="spinner-container">
+          <mat-spinner *ngIf="isLoading" [diameter]="50"></mat-spinner>
+          <p *ngIf="isLoading">Cargando datos...</p>
+          <p *ngIf="!isLoading">¡Carga completada!</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Radio Buttons -->
+    <mat-card class="component-card">
+      <mat-card-header>
+        <mat-card-title>Radio Buttons</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-radio-group [(ngModel)]="selectedOption" class="radio-group">
+          <mat-radio-button value="opcion1" class="radio-button">Opción 1</mat-radio-button>
+          <mat-radio-button value="opcion2" class="radio-button">Opción 2</mat-radio-button>
+          <mat-radio-button value="opcion3" class="radio-button">Opción 3</mat-radio-button>
+        </mat-radio-group>
+        <p>Seleccionado: <strong>{{ selectedOption }}</strong></p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Slider -->
+    <mat-card class="component-card">
+      <mat-card-header>
+        <mat-card-title>Slider</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-slider min="0" max="100" step="1" class="slider">
+          <input matSliderThumb [(ngModel)]="sliderValue">
+        </mat-slider>
+        <p>Valor del slider: <strong>{{ sliderValue }}</strong></p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Chips -->
+    <mat-card class="component-card">
+      <mat-card-header>
+        <mat-card-title>Chips</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-chip-set>
+          <mat-chip>Angular</mat-chip>
+          <mat-chip>Material</mat-chip>
+          <mat-chip>TypeScript</mat-chip>
+          <mat-chip highlighted>Destacado</mat-chip>
+        </mat-chip-set>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Botones -->
+    <mat-card class="component-card">
+      <mat-card-header>
+        <mat-card-title>Botones de Material</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="button-container">
+          <button mat-button>Básico</button>
+          <button mat-raised-button>Elevado</button>
+          <button mat-raised-button color="primary">Primario</button>
+          <button mat-raised-button color="accent">Acento</button>
+          <button mat-raised-button color="warn">Advertencia</button>
+          <button mat-icon-button>
+            <span>🔍</span>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
